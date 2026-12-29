@@ -542,14 +542,11 @@
   function buildUpiUri(amount) {
     const upi = (profile.upi || '').trim();
     if (!upi || amount <= 0) return '';
-    const params = new URLSearchParams({
-      pa: upi,
-      pn: (profile.name || 'Merchant').slice(0, 40),
-      am: Number(amount).toFixed(2),
-      cu: 'INR',
-      tn: `${currentDoc.number || 'Payment'}`.slice(0, 40)
-    });
-    return `upi://pay?${params.toString()}`;
+    const pa = encodeURIComponent(upi).replaceAll('%40', '@');
+    const pn = encodeURIComponent((profile.name || 'Merchant').slice(0, 40));
+    const am = Number(amount).toFixed(2);
+    const tn = encodeURIComponent(`${currentDoc.number || 'Payment'}`.slice(0, 40));
+    return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
   }
 
   function renderInvoicePreview() {

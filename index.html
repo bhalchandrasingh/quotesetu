@@ -326,7 +326,7 @@
       // Render a real scannable demo UPI QR in the hero card
       const mount = document.getElementById('heroQrMount');
       if (mount && window.QuoteSetuQR) {
-        const upiDemo = 'upi://pay?pa=studiokavach@okhdfcbank&pn=Studio+Kavach&am=37170.00&cu=INR&tn=QT-2026-014';
+        const upiDemo = 'upi://pay?pa=studiokavach@okhdfcbank&pn=Studio%20Kavach&am=37170.00&cu=INR&tn=QT-2026-014';
         mount.innerHTML = window.QuoteSetuQR.toSvgString(upiDemo, { size: 86, fg: '#0f172a', bg: '#ffffff', quiet: 3 });
       }
 
@@ -380,14 +380,8 @@
           const qrMount = document.getElementById('orderQrMount');
           const upiLine = document.getElementById('orderUpiLine');
           if (cfg.upiId && plan.qrAmount > 0 && !plan.payUrl && window.QuoteSetuQR) {
-            const params = new URLSearchParams({
-              pa: cfg.upiId,
-              pn: cfg.brandName || 'QuoteSetu',
-              am: plan.qrAmount.toFixed(2),
-              cu: 'INR',
-              tn: 'QuoteSetu Pro License'
-            });
-            qrMount.innerHTML = window.QuoteSetuQR.toSvgString(`upi://pay?${params.toString()}`, {
+            const upiUri = `upi://pay?pa=${encodeURIComponent(cfg.upiId).replaceAll('%40', '@')}&pn=${encodeURIComponent(cfg.brandName || 'QuoteSetu')}&am=${plan.qrAmount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('QuoteSetu Pro License')}`;
+            qrMount.innerHTML = window.QuoteSetuQR.toSvgString(upiUri, {
               size: 92, fg: '#0f172a', bg: '#ffffff', quiet: 3
             });
             document.getElementById('orderQrAmount').textContent = '₹' + plan.qrAmount.toLocaleString('en-IN');
