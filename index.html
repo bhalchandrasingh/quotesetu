@@ -293,6 +293,14 @@
         <span id="orderPlanPrice" style="font-size:13px;color:var(--accent);font-weight:700;">₹22,000 one-time</span>
       </div>
       <p id="orderPlanCopy" style="margin:0;"></p>
+      <div id="orderQrBlock" style="display:none;align-items:center;gap:14px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:12px;">
+        <div id="orderQrMount" style="background:#fff;padding:4px;border:1px solid var(--border);border-radius:6px;flex:none;"></div>
+        <div style="font-size:12.5px;line-height:1.45;">
+          <strong style="display:block;color:var(--ink);">Scan &amp; Pay <span id="orderQrAmount">₹2,499</span> via any UPI app</strong>
+          <span class="mono" style="font-size:11.5px;color:var(--ink-muted);" id="orderQrUpi"></span>
+          <div style="font-size:11.5px;color:var(--ink-muted);margin-block-start:4px;">Send payment screenshot on WhatsApp for quick delivery.</div>
+        </div>
+      </div>
       <div id="orderUpiLine" class="mono" style="font-size:12.5px;color:var(--ink);display:none;"></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-block-start:4px;">
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="orderPayLink" style="display:none;">Proceed to Payment →</a>
@@ -337,16 +345,18 @@
         setup: {
           name: 'Done-For-You Branded Setup',
           price: '₹22,000 one-time',
-          copy: 'Share your business name, logo, and services — we deploy QuoteSetu exclusively under your domain, configure GST & UPI QR, and walk your team through it.',
+          copy: 'Message on WhatsApp with your business name, logo, and services — we confirm scope, deploy QuoteSetu on your domain, configure GST & UPI QR, and walk your team through it.',
           waText: 'Hi! I want to book the QuoteSetu Done-For-You Branded Setup (₹22,000 one-time). Please share next steps.',
-          payUrl: cfg.setupPaymentUrl
+          payUrl: cfg.setupPaymentUrl,
+          qrAmount: 0
         },
         license: {
           name: 'Pro White-Label License',
           price: '₹2,499 one-time',
           copy: 'Get the clean source code bundle + quickstart guide to self-host free on Vercel, Netlify, or GitHub Pages under your own brand.',
-          waText: 'Hi! I want to buy the QuoteSetu Pro White-Label License (₹2,499 one-time). Please share payment & download details.',
-          payUrl: cfg.licensePaymentUrl
+          waText: 'Hi! I want to buy the QuoteSetu Pro White-Label License (₹2,499 one-time). I am sharing the payment screenshot / confirmation here.',
+          payUrl: cfg.licensePaymentUrl,
+          qrAmount: 2499
         }
       };
 
@@ -366,6 +376,34 @@
             payLink.style.display = 'none';
           }
 
+          const qrBlock = document.getElementById('orderQrBlock');
+          const qrMount = document.getElementById('orderQrMount');
+          const upiLine = document.getElementById('orderUpiLine');
+          if (cfg.upiId && plan.qrAmount > 0 && !plan.payUrl && window.QuoteSetuQR) {
+            const params = new URLSearchParams({
+              pa: cfg.upiId,
+              pn: cfg.brandName || 'QuoteSetu',
+              am: plan.qrAmount.toFixed(2),
+              cu: 'INR',
+              tn: 'QuoteSetu Pro License'
+            });
+            qrMount.innerHTML = window.QuoteSetuQR.toSvgString(`upi://pay?${params.toString()}`, {
+              size: 92, fg: '#0f172a', bg: '#ffffff', quiet: 3
+            });
+            document.getElementById('orderQrAmount').textContent = '₹' + plan.qrAmount.toLocaleString('en-IN');
+            document.getElementById('orderQrUpi').textContent = cfg.upiId;
+            qrBlock.style.display = 'flex';
+            upiLine.style.display = 'none';
+          } else {
+            qrBlock.style.display = 'none';
+            if (cfg.upiId) {
+              upiLine.textContent = `Direct UPI: ${cfg.upiId}`;
+              upiLine.style.display = 'block';
+            } else {
+              upiLine.style.display = 'none';
+            }
+          }
+
           const phone = String(cfg.whatsappNumber || '').replace(/\D/g, '');
           const waLink = document.getElementById('orderWaLink');
           waLink.href = phone
@@ -378,14 +416,6 @@
             emailLink.style.display = 'inline-flex';
           } else {
             emailLink.style.display = 'none';
-          }
-
-          const upiLine = document.getElementById('orderUpiLine');
-          if (cfg.upiId) {
-            upiLine.textContent = `Direct UPI: ${cfg.upiId}`;
-            upiLine.style.display = 'block';
-          } else {
-            upiLine.style.display = 'none';
           }
 
           dialog.showModal();
