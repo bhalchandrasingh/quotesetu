@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuoteSetu — GST Quotes, Invoices &amp; Scannable UPI QR for Indian Businesses</title>
+  <meta name="description" content="Create GST-compliant quotations, proforma invoices, and tax invoices with scannable UPI payment QR codes, Rupees in words, WhatsApp follow-ups, and GSTR-1 CSV export.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='36' font-weight='800' text-anchor='middle' fill='%23fff'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span id="navBrandName">QuoteSetu</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#industries">Industries</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="app.html" class="btn btn-primary btn-sm">Open Free Studio →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Send GST quotes with a scannable UPI QR — get advances paid faster.</h1>
+          <p>Stop wrestling with Excel and Word templates. Built for Indian freelancers, agencies, solar installers, and interior studios: auto CGST/SGST vs IGST, Rupees in words, crisp A4 PDFs, and 1-click WhatsApp reminders.</p>
+          <div class="hero-actions">
+            <a href="app.html" class="btn btn-primary">Try Studio Free →</a>
+            <a href="#pricing" class="btn">See Setup Pricing</a>
+          </div>
+          <div class="hero-note">No login required to try • Works offline in your browser • Zero monthly lock-in</div>
+        </div>
+
+        <div class="mock-paper" aria-label="Sample GST quotation with scannable UPI QR code">
+          <div class="mock-top">
+            <div>
+              <div class="mock-seller">Studio Kavach Digital</div>
+              <div class="mock-seller-sub">Mumbai, Maharashtra (27) • GSTIN Ready</div>
+            </div>
+            <div>
+              <div class="mock-doc-type">QUOTATION</div>
+              <div class="mock-doc-no"># QT-2026-014</div>
+            </div>
+          </div>
+          <div class="mock-client">
+            <div>
+              <div style="font-size:11px;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Bill To</div>
+              <strong>Verma Solar Solutions LLP</strong>
+            </div>
+            <span class="mock-gst-tag">CGST + SGST</span>
+          </div>
+          <div class="mock-lines">
+            <div class="mock-line">
+              <span>Landing Page &amp; Quote Calculator</span>
+              <strong>₹45,000</strong>
+            </div>
+            <div class="mock-line">
+              <span>Meta Ads Setup &amp; Creative Pack</span>
+              <strong>₹18,000</strong>
+            </div>
+          </div>
+          <div class="mock-bottom">
+            <div class="mock-totals">
+              <div class="mock-total-row"><span>Taxable</span><span class="tabular">₹63,000</span></div>
+              <div class="mock-total-row"><span>CGST 9% + SGST 9%</span><span class="tabular">₹11,340</span></div>
+              <div class="mock-total-row mock-grand"><span>Grand Total</span><span class="tabular">₹74,340</span></div>
+              <div class="mock-total-row" style="color:var(--accent);font-weight:600;"><span>50% Advance QR</span><span class="tabular">₹37,170</span></div>
+            </div>
+            <div class="mock-qr">
+              <div id="heroQrMount"></div>
+              <div class="mock-qr-label">Scan ₹37,170</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Key capabilities">
+      <div class="container proof-grid">
+        <div class="proof-item">
+          <strong>36 States &amp; UTs</strong>
+          <span>Auto CGST/SGST vs IGST detection</span>
+        </div>
+        <div class="proof-item">
+          <strong>Real Offline UPI QR</strong>
+          <span>Pre-fills exact advance or full total</span>
+        </div>
+        <div class="proof-item">
+          <strong>WhatsApp Follow-Ups</strong>
+          <span>4 ready templates with 1-click launch</span>
+        </div>
+        <div class="proof-item">
+          <strong>GSTR-1 Ready CSV</strong>
+          <span>One-click monthly export for your CA</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything you need between sending a quote and collecting cash</h2>
+          <p>Clean, practical workflows without bloated accounting menus or recurring per-user seats.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-num">01 / GST &amp; PDF ENGINE</div>
+            <h3>Indian-compliant quotes &amp; invoices in 60 seconds</h3>
+            <p>Switch seamlessly between Quotation, Proforma, Tax Invoice, and Bill of Supply. Automatic HSN/SAC columns, round-off, and Rupees in words (Lakhs &amp; Crores) inside crisp A4 PDFs.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">02 / FASTER ADVANCES</div>
+            <h3>Scannable UPI QR code right on the PDF</h3>
+            <p>Set a 40% or 50% advance milestone and QuoteSetu embeds a real ISO-compliant UPI QR code for the exact deposit — works with GPay, PhonePe, Paytm, and BHIM.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">03 / FOLLOW-UP &amp; LEDGER</div>
+            <h3>WhatsApp nudges + revenue tracking</h3>
+            <p>Track collected revenue, pending receivables, and open quote pipeline. Send polite payment reminders on WhatsApp in one tap and export GSTR-1 CSVs anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="industries">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pre-loaded templates for high-ticket Indian businesses</h2>
+          <p>Click any industry below to launch the live studio with realistic line items, HSN/SAC codes, and milestone terms.</p>
+        </div>
+        <div class="niche-grid">
+          <a href="app.html?preset=solar" class="niche-card">
+            <div>
+              <h3>Solar Rooftop Installers</h3>
+              <p>5 kW bifacial systems, inverter, net metering, PM Surya Ghar filing &amp; 40/50/10 milestone splits.</p>
+            </div>
+            <span class="niche-link">Open solar demo →</span>
+          </a>
+          <a href="app.html?preset=interiors" class="niche-card">
+            <div>
+              <h3>Interior Designers &amp; Kitchens</h3>
+              <p>Modular kitchens, floor-to-ceiling wardrobes, POP false ceiling per sq.ft &amp; stage payments.</p>
+            </div>
+            <span class="niche-link">Open interiors demo →</span>
+          </a>
+          <a href="app.html?preset=agency" class="niche-card">
+            <div>
+              <h3>Digital, Dev &amp; Ad Agencies</h3>
+              <p>Website builds, Meta/Google Ads retainers, HSN 998314/998361 &amp; 50% kick-off advances.</p>
+            </div>
+            <span class="niche-link">Open agency demo →</span>
+          </a>
+          <a href="app.html?preset=wedding" class="niche-card">
+            <div>
+              <h3>Wedding Photographers &amp; Events</h3>
+              <p>Multi-day coverage, cinematic films, luxury albums &amp; non-refundable booking retainers.</p>
+            </div>
+            <span class="niche-link">Open wedding demo →</span>
+          </a>
+          <a href="app.html?preset=clinic" class="niche-card">
+            <div>
+              <h3>Dental &amp; Wellness Clinics</h3>
+              <p>Treatment plans, porcelain veneer packages, Non-GST Bill of Supply &amp; chair-slot advance QR.</p>
+            </div>
+            <span class="niche-link">Open clinic demo →</span>
+          </a>
+          <a href="app.html" class="niche-card">
+            <div>
+              <h3>Freelancers &amp; B2B Contractors</h3>
+              <p>Start blank or duplicate past quotes, convert approved quotes to tax invoices in one click.</p>
+            </div>
+            <span class="niche-link">Start from scratch →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple one-time pricing. No surprise renewals.</h2>
+          <p>Try the full studio free right now. Upgrade only when you want white-label branding or a done-for-you setup on your own domain.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <div class="price-tier">Try Free</div>
+              <div class="price-amount">₹0 <span class="price-cadence">/ forever</span></div>
+            </div>
+            <p class="price-desc">Explore every feature directly in your browser with local device storage.</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span> Unlimited GST quotes &amp; tax invoices</li>
+              <li><span class="check">✓</span> Scannable UPI QR code on PDFs</li>
+              <li><span class="check">✓</span> WhatsApp follow-up templates</li>
+              <li><span class="check">✓</span> GSTR-1 CSV export &amp; JSON backup</li>
+              <li><span class="check">✓</span> Includes small QuoteSetu footer credit</li>
+            </ul>
+            <a href="app.html" class="btn">Open Free Studio</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <div class="price-tier">Done-For-You Branded Setup</div>
+              <div class="price-amount">₹22,000 <span class="price-cadence">one-time</span></div>
+            </div>
+            <p class="price-desc">Best for established businesses &amp; teams that want us to set up everything under their brand.</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span> Hosted on your domain (<span class="mono">quotes.yourbrand.in</span>)</li>
+              <li><span class="check">✓</span> White-label branding, logo, colors &amp; terms</li>
+              <li><span class="check">✓</span> Full service/product price list pre-loaded</li>
+              <li><span class="check">✓</span> GSTIN, bank &amp; UPI QR verified live</li>
+              <li><span class="check">✓</span> 30-min team walkthrough &amp; WhatsApp setup</li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-order="setup">Book Branded Setup</button>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <div class="price-tier">Pro White-Label License</div>
+              <div class="price-amount">₹2,499 <span class="price-cadence">one-time</span></div>
+            </div>
+            <p class="price-desc">Self-host the complete source code under your own brand with zero recurring fees.</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span> Complete static source code bundle</li>
+              <li><span class="check">✓</span> Remove QuoteSetu branding completely</li>
+              <li><span class="check">✓</span> Deploy free on Vercel, Netlify or GitHub Pages</li>
+              <li><span class="check">✓</span> Editable owner config &amp; quickstart guide</li>
+              <li><span class="check">✓</span> Works offline with zero database costs</li>
+            </ul>
+            <button type="button" class="btn" data-order="license">Get Pro License</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does the UPI QR code actually work with Google Pay, PhonePe, and Paytm?</summary>
+            <p>Yes. QuoteSetu generates a standards-compliant ISO/IEC 18004 QR code directly in JavaScript using the standard <code>upi://pay?pa=...&amp;am=...&amp;cu=INR</code> format. Always enter your real UPI ID in Business Profile and test-scan once before sending to clients.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where is my business and client data stored?</summary>
+            <p>All quotes, invoices, logos, and settings are stored privately in your own browser’s local storage — nothing is sent to any external server. Use the built-in <strong>Backup JSON</strong> button anytime to keep a copy or move to another device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does CGST/SGST vs IGST calculation work?</summary>
+            <p>Set your Home State once in Business Profile. Whenever a client’s Place of Supply matches your state, QuoteSetu splits GST into CGST + SGST (50/50). When it differs, it automatically applies IGST. You can also toggle Non-GST / Composition mode anytime.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I customize the PDF colors, logo, and payment terms?</summary>
+            <p>Yes. Open <strong>Business Profile</strong> inside the studio to upload your logo, choose an accent color, add bank details and UPI ID, and toggle white-label mode (hiding the QuoteSetu footer credit).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong id="footerBrandName">QuoteSetu</strong> — Built for Indian freelancers, agencies &amp; SMEs.</div>
+      <div class="footer-links">
+        <a href="app.html">Open Studio</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER / INQUIRY DIALOG -->
+  <dialog id="orderDialog" closedby="any" aria-labelledby="orderDialogTitle">
+    <div class="dialog-head">
+      <h2 id="orderDialogTitle">Get Started</h2>
+      <button type="button" class="icon-btn" id="btnCloseOrder" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="order-summary-box">
+        <strong id="orderPlanName" style="display:block;color:var(--ink);margin-block-end:2px;">Done-For-You Branded Setup</strong>
+        <span id="orderPlanPrice" style="font-size:13px;color:var(--accent);font-weight:700;">₹22,000 one-time</span>
+      </div>
+      <p id="orderPlanCopy" style="margin:0;"></p>
+      <div id="orderUpiLine" class="mono" style="font-size:12.5px;color:var(--ink);display:none;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-block-start:4px;">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="orderPayLink" style="display:none;">Proceed to Payment →</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="orderWaLink">Message on WhatsApp</a>
+        <a href="#" class="btn" id="orderEmailLink" style="display:none;">Send Email</a>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-sm" id="btnDoneOrder">Close</button>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="qr.js"></script>
+  <script>
+    (() => {
+      const cfg = window.QUOTESETU_CONFIG || {};
+      if (cfg.brandName) {
+        document.getElementById('navBrandName').textContent = cfg.brandName;
+        document.getElementById('footerBrandName').textContent = cfg.brandName;
+      }
+
+      // Render a real scannable demo UPI QR in the hero card
+      const mount = document.getElementById('heroQrMount');
+      if (mount && window.QuoteSetuQR) {
+        const upiDemo = 'upi://pay?pa=studiokavach@okhdfcbank&pn=Studio+Kavach&am=37170.00&cu=INR&tn=QT-2026-014';
+        mount.innerHTML = window.QuoteSetuQR.toSvgString(upiDemo, { size: 86, fg: '#0f172a', bg: '#ffffff', quiet: 3 });
+      }
+
+      // Dialog light-dismiss fallback (Safari)
+      const dialog = document.getElementById('orderDialog');
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.addEventListener('click', (e) => {
+          if (e.target !== dialog) return;
+          const r = dialog.getBoundingClientRect();
+          const inside = r.top <= e.clientY && e.clientY <= r.top + r.height && r.left <= e.clientX && e.clientX <= r.left + r.width;
+          if (!inside) dialog.close();
+        });
+      }
+
+      const PLANS = {
+        setup: {
+          name: 'Done-For-You Branded Setup',
+          price: '₹22,000 one-time',
+          copy: 'Share your business name, logo, and services — we deploy QuoteSetu exclusively under your domain, configure GST & UPI QR, and walk your team through it.',
+          waText: 'Hi! I want to book the QuoteSetu Done-For-You Branded Setup (₹22,000 one-time). Please share next steps.',
+          payUrl: cfg.setupPaymentUrl
+        },
+        license: {
+          name: 'Pro White-Label License',
+          price: '₹2,499 one-time',
+          copy: 'Get the clean source code bundle + quickstart guide to self-host free on Vercel, Netlify, or GitHub Pages under your own brand.',
+          waText: 'Hi! I want to buy the QuoteSetu Pro White-Label License (₹2,499 one-time). Please share payment & download details.',
+          payUrl: cfg.licensePaymentUrl
+        }
+      };
+
+      document.querySelectorAll('[data-order]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const plan = PLANS[btn.dataset.order];
+          if (!plan) return;
+          document.getElementById('orderPlanName').textContent = plan.name;
+          document.getElementById('orderPlanPrice').textContent = plan.price;
+          document.getElementById('orderPlanCopy').textContent = plan.copy;
+
+          const payLink = document.getElementById('orderPayLink');
+          if (plan.payUrl) {
+            payLink.href = plan.payUrl;
+            payLink.style.display = 'inline-flex';
+          } else {
+            payLink.style.display = 'none';
+          }
+
+          const phone = String(cfg.whatsappNumber || '').replace(/\D/g, '');
+          const waLink = document.getElementById('orderWaLink');
+          waLink.href = phone
+            ? `https://wa.me/${phone}?text=${encodeURIComponent(plan.waText)}`
+            : `https://wa.me/?text=${encodeURIComponent(plan.waText)}`;
+
+          const emailLink = document.getElementById('orderEmailLink');
+          if (cfg.email) {
+            emailLink.href = `mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(plan.name)}&body=${encodeURIComponent(plan.waText)}`;
+            emailLink.style.display = 'inline-flex';
+          } else {
+            emailLink.style.display = 'none';
+          }
+
+          const upiLine = document.getElementById('orderUpiLine');
+          if (cfg.upiId) {
+            upiLine.textContent = `Direct UPI: ${cfg.upiId}`;
+            upiLine.style.display = 'block';
+          } else {
+            upiLine.style.display = 'none';
+          }
+
+          dialog.showModal();
+        });
+      });
+
+      document.getElementById('btnCloseOrder').addEventListener('click', () => dialog.close());
+      document.getElementById('btnDoneOrder').addEventListener('click', () => dialog.close());
+    })();
+  </script>
+</body>
+</html>

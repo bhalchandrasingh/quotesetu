@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuoteSetu — GST Quotation, Tax Invoice &amp; UPI QR Studio</title>
+  <meta name="description" content="Create GST-compliant quotations, proforma invoices, and tax invoices with scannable UPI QR codes, Indian numbering, WhatsApp payment reminders, and GSTR-1 CSV export.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='36' font-weight='800' text-anchor='middle' fill='%23fff'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">₹</div>
+        <div class="brand-text">
+          <h1 id="headerBrandName">QuoteSetu</h1>
+          <p id="headerBrandTag">GST Quotes, Invoices &amp; UPI QR Studio</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">← Overview</a>
+        <button type="button" class="btn" id="btnNewDoc">+ New Quote</button>
+        <button type="button" class="btn" id="btnOpenSettings">Business Profile</button>
+        <button type="button" class="btn btn-primary" id="btnPrintPdf">Export PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Workspace sections">
+    <div class="nav-inner">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="QuoteSetu workspace">
+        <button type="button" role="tab" id="tab-builder" aria-selected="true" focusgroupstart class="tab-btn" data-panel="panel-builder">
+          Document Builder
+        </button>
+        <button type="button" role="tab" id="tab-documents" aria-selected="false" class="tab-btn" data-panel="panel-documents">
+          Documents &amp; GST <span class="tab-badge tabular" id="docCountBadge">0</span>
+        </button>
+        <button type="button" role="tab" id="tab-whatsapp" aria-selected="false" class="tab-btn" data-panel="panel-whatsapp">
+          WhatsApp Follow-Up
+        </button>
+      </div>
+      <div class="autosave-note" id="saveStatus" aria-live="polite">Saved locally on this device</div>
+    </div>
+  </nav>
+
+  <main class="app-main">
+    <!-- TAB 1: DOCUMENT BUILDER -->
+    <section id="panel-builder" role="tabpanel" aria-labelledby="tab-builder" tabindex="0">
+      <div class="panel-inner">
+        <div class="mobile-view-switch" role="group" aria-label="Builder view">
+          <button type="button" id="mobileEditorBtn" aria-pressed="true">Edit Details</button>
+          <button type="button" id="mobilePreviewBtn" aria-pressed="false">Live Preview &amp; PDF</button>
+        </div>
+
+        <div class="builder-layout" id="builderLayout" data-mobile-view="editor">
+          <!-- LEFT: EDITOR -->
+          <div class="editor-pane">
+            <div class="form-section">
+              <div class="section-header">
+                <h2 class="section-title">Document Details</h2>
+                <span class="gst-pill" id="gstModePill">CGST + SGST</span>
+              </div>
+
+              <div class="doc-type-group" role="group" aria-label="Document type">
+                <button type="button" class="doc-type-btn" data-doctype="Quotation" aria-pressed="true">Quotation</button>
+                <button type="button" class="doc-type-btn" data-doctype="Proforma Invoice" aria-pressed="false">Proforma</button>
+                <button type="button" class="doc-type-btn" data-doctype="Tax Invoice" aria-pressed="false">Tax Invoice</button>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="docNumber">Document #</label>
+                  <input type="text" id="docNumber" placeholder="QT-2026-001">
+                </div>
+                <div class="field">
+                  <label for="docStatus">Status</label>
+                  <select id="docStatus">
+                    <option value="Draft">Draft</option>
+                    <option value="Sent">Sent</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Overdue">Overdue</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="issueDate">Issue Date</label>
+                  <input type="date" id="issueDate">
+                </div>
+                <div class="field">
+                  <label for="dueDate" id="dueDateLabel">Valid Until</label>
+                  <input type="date" id="dueDate">
+                </div>
+                <div class="field">
+                  <label for="taxMode">Tax Regime</label>
+                  <select id="taxMode">
+                    <option value="gst">GST Enabled (Auto Intra/Inter)</option>
+                    <option value="nongst">Non-GST / Composition</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="advancePct">Advance / Deposit (%)</label>
+                  <input type="number" id="advancePct" min="0" max="100" step="5" value="50">
+                </div>
+                <div class="field field-full">
+                  <label for="nichePresetSelect">Quick-Load Industry Demo Preset</label>
+                  <select id="nichePresetSelect">
+                    <option value="">Choose a niche template…</option>
+                    <option value="solar">Solar Rooftop Installer (5 kW System)</option>
+                    <option value="interiors">Interior Designer &amp; Modular Kitchen</option>
+                    <option value="agency">Digital / Web Agency</option>
+                    <option value="wedding">Wedding Photographer &amp; Cinema</option>
+                    <option value="clinic">Dental / Wellness Clinic</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-header">
+                <h2 class="section-title">Client / Bill To</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearClient">Clear</button>
+              </div>
+              <div class="grid-2">
+                <div class="field field-full">
+                  <label for="clientName">Client or Company Name</label>
+                  <input type="text" id="clientName" placeholder="e.g., Aarav Interiors Pvt. Ltd.">
+                </div>
+                <div class="field">
+                  <label for="clientPhone">WhatsApp / Phone</label>
+                  <input type="tel" id="clientPhone" placeholder="+91 98200 12345">
+                </div>
+                <div class="field">
+                  <label for="clientEmail">Email (Optional)</label>
+                  <input type="email" id="clientEmail" placeholder="billing@company.in" data-error="clientEmailErr">
+                  <div id="clientEmailErr" class="error-msg">Error: Enter a valid email like name@company.in.</div>
+                </div>
+                <div class="field">
+                  <label for="clientGstin">Client GSTIN (Optional)</label>
+                  <input type="text" id="clientGstin" maxlength="15" class="mono" placeholder="27AABCU9603R1ZM" pattern="[0-9A-Za-z]{15}" data-error="clientGstinErr">
+                  <div id="clientGstinErr" class="error-msg">Error: GSTIN must be 15 alphanumeric characters.</div>
+                </div>
+                <div class="field">
+                  <label for="clientState">Place of Supply (State)</label>
+                  <select id="clientState"></select>
+                </div>
+                <div class="field field-full">
+                  <label for="clientAddress">Billing Address</label>
+                  <textarea id="clientAddress" rows="2" placeholder="Street, Area, City, PIN"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-header">
+                <h2 class="section-title">Line Items &amp; HSN/SAC</h2>
+                <button type="button" class="btn btn-sm" id="btnAddItem">+ Add Item</button>
+              </div>
+              <div class="items-list" id="itemsList"></div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-header">
+                <h2 class="section-title">Notes, Terms &amp; Actions</h2>
+              </div>
+              <div class="field" style="margin-block-end: 10px;">
+                <label for="docNotes">Scope Note / Payment Terms</label>
+                <textarea id="docNotes" rows="3"></textarea>
+              </div>
+              <label class="checkbox-row" style="margin-block-end: 12px;">
+                <input type="checkbox" id="roundOffToggle" checked>
+                Auto round-off grand total to nearest ₹1
+              </label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btnSaveDoc">Save Document</button>
+                <button type="button" class="btn" id="btnConvertToInvoice" hidden>Convert to Tax Invoice</button>
+                <button type="button" class="btn btn-whatsapp" id="btnQuickWa">Send on WhatsApp</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE A4 PREVIEW -->
+          <div class="preview-pane">
+            <div class="preview-toolbar">
+              <div class="preview-controls">
+                <label for="templateSelect" class="visually-hidden">Document template</label>
+                <select id="templateSelect" style="min-block-size:32px; inline-size:auto; font-size:12px;">
+                  <option value="modern">Modern Accent Template</option>
+                  <option value="classic">Classic Ledger Template</option>
+                </select>
+                <button type="button" class="btn btn-sm" id="btnDuplicateCurrent">Duplicate</button>
+              </div>
+              <div class="preview-controls">
+                <button type="button" class="btn btn-primary btn-sm" id="btnPrintPdfSecondary">Download / Print A4 PDF</button>
+              </div>
+            </div>
+
+            <div class="preview-scroll">
+              <article class="invoice-sheet template-modern" id="invoiceSheet" aria-label="Live document preview"></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DOCUMENTS & GST LEDGER -->
+    <section id="panel-documents" role="tabpanel" aria-labelledby="tab-documents" hidden="until-found">
+      <div class="panel-inner">
+        <div class="kpi-grid" aria-label="Revenue summary">
+          <div class="kpi-card">
+            <div class="kpi-label">Collected Revenue</div>
+            <div class="kpi-value" id="kpiCollected">₹0</div>
+            <div class="kpi-sub" id="kpiCollectedSub">0 paid documents</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Receivables</div>
+            <div class="kpi-value" id="kpiPending">₹0</div>
+            <div class="kpi-sub" id="kpiPendingSub">0 sent / overdue invoices</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Quote Pipeline</div>
+            <div class="kpi-value" id="kpiPipeline">₹0</div>
+            <div class="kpi-sub" id="kpiPipelineSub">0 open quotations</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total GST Billed</div>
+            <div class="kpi-value" id="kpiGst">₹0</div>
+            <div class="kpi-sub" id="kpiGstSub">CGST + SGST + IGST (Paid/Sent)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ledger-toolbar">
+            <div class="filter-row">
+              <input type="search" id="ledgerSearch" placeholder="Search client, doc #, phone..." aria-label="Search documents">
+              <select id="ledgerStatusFilter" aria-label="Filter by status">
+                <option value="All">All Statuses</option>
+                <option value="Draft">Draft</option>
+                <option value="Sent">Sent</option>
+                <option value="Approved">Approved</option>
+                <option value="Paid">Paid</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+              <select id="ledgerTypeFilter" aria-label="Filter by document type">
+                <option value="All">All Types</option>
+                <option value="Quotation">Quotations</option>
+                <option value="Proforma Invoice">Proformas</option>
+                <option value="Tax Invoice">Tax Invoices</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btnExportCsv">Export GSTR-1 CSV</button>
+              <button type="button" class="btn btn-sm" id="btnBackupJson">Backup JSON</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                Restore JSON
+                <input type="file" id="restoreJsonInput" accept="application/json,.json" hidden>
+              </label>
+            </div>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="ledgerCaption" class="table-wrapper">
+            <table class="ledger-table">
+              <caption id="ledgerCaption" class="visually-hidden">Saved quotations, proformas, and tax invoices</caption>
+              <thead>
+                <tr>
+                  <th>Doc #</th>
+                  <th>Type</th>
+                  <th>Client</th>
+                  <th>Issue Date</th>
+                  <th class="num">Amount</th>
+                  <th>Status</th>
+                  <th class="num">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="ledgerEmpty" hidden>
+            No documents match your filter. Create a new quote or clear the search.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WHATSAPP FOLLOW-UP STUDIO -->
+    <section id="panel-whatsapp" role="tabpanel" aria-labelledby="tab-whatsapp" hidden="until-found">
+      <div class="panel-inner">
+        <div class="wa-layout">
+          <div class="form-section">
+            <h2 class="section-title" style="margin-block-end:12px;">Select Document &amp; Details</h2>
+            <div class="field" style="margin-block-end:12px;">
+              <label for="waDocSelect">Choose Saved Document</label>
+              <select id="waDocSelect"></select>
+            </div>
+            <div class="field" style="margin-block-end:12px;">
+              <label for="waPhoneInput">Client WhatsApp Number</label>
+              <input type="tel" id="waPhoneInput" placeholder="919820012345">
+              <span class="hint">10-digit Indian mobile numbers auto-prefix with 91.</span>
+            </div>
+            <div class="field">
+              <label for="waAmountChoice">Amount to Highlight</label>
+              <select id="waAmountChoice">
+                <option value="total">Full Grand Total</option>
+                <option value="advance">Advance / Deposit Amount</option>
+                <option value="balance">Remaining Balance After Advance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="section-title" style="margin-block-end:12px;">Message Template</h2>
+            <div class="wa-template-list" role="group" aria-label="WhatsApp message templates">
+              <button type="button" class="wa-tpl-card" data-watpl="send" aria-pressed="true">
+                <strong>Send Quotation / Invoice</strong>
+                <span>Clean first message with UPI &amp; summary</span>
+              </button>
+              <button type="button" class="wa-tpl-card" data-watpl="advance" aria-pressed="false">
+                <strong>Advance Request</strong>
+                <span>Lock project kick-off with deposit</span>
+              </button>
+              <button type="button" class="wa-tpl-card" data-watpl="reminder" aria-pressed="false">
+                <strong>Polite Reminder</strong>
+                <span>Friendly check-in before/on due date</span>
+              </button>
+              <button type="button" class="wa-tpl-card" data-watpl="overdue" aria-pressed="false">
+                <strong>Overdue Nudge</strong>
+                <span>Firm, respectful follow-up for late dues</span>
+              </button>
+            </div>
+
+            <div class="wa-preview-box">
+              <div class="wa-bubble" id="waMessageText"></div>
+              <div class="wa-actions">
+                <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="waLaunchLink">
+                  Open in WhatsApp
+                </a>
+                <span class="copy-wrap">
+                  <button type="button" class="btn copy-button" command="--copy" commandfor="waMessageText" aria-label="Copy WhatsApp message">
+                    Copy Message
+                  </button>
+                  <span class="copy-tip" role="status"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BUSINESS PROFILE & WHITE-LABEL SETTINGS MODAL -->
+  <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsTitle">
+    <form id="settingsForm" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h2 id="settingsTitle">Business Profile &amp; Branding</h2>
+        <button type="button" class="icon-btn" id="btnCloseSettings" aria-label="Close settings">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="logo-upload-row">
+          <img id="logoPreviewThumb" class="logo-thumb" alt="Business logo preview" hidden>
+          <div style="flex:1; min-inline-size:180px;">
+            <strong style="display:block; font-size:13px; margin-block-end:2px;">Business Logo</strong>
+            <span class="hint">PNG/JPG/SVG stored locally in your browser.</span>
+          </div>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Upload Logo
+            <input type="file" id="logoFileInput" accept="image/*" hidden>
+          </label>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnRemoveLogo" hidden>Remove</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field field-full">
+            <label for="bizName">Legal / Business Name</label>
+            <input type="text" id="bizName" required placeholder="Your Studio or Company Name" data-error="bizNameErr">
+            <div id="bizNameErr" class="error-msg">Error: Business name is required.</div>
+          </div>
+          <div class="field">
+            <label for="bizGstin">GSTIN</label>
+            <span class="hint" id="bizGstinHint">15 characters (leave blank if non-GST)</span>
+            <input type="text" id="bizGstin" maxlength="15" class="mono" pattern="[0-9A-Za-z]{15}" aria-describedby="bizGstinHint" data-error="bizGstinErr" placeholder="27AAECS1234F1Z5">
+            <div id="bizGstinErr" class="error-msg">Error: Enter a valid 15-character GSTIN or leave blank.</div>
+          </div>
+          <div class="field">
+            <label for="bizState">Home State</label>
+            <span class="hint">Used for CGST/SGST vs IGST detection</span>
+            <select id="bizState"></select>
+          </div>
+          <div class="field">
+            <label for="bizPhone">Phone / WhatsApp</label>
+            <input type="tel" id="bizPhone" placeholder="+91 98765 43210">
+          </div>
+          <div class="field">
+            <label for="bizEmail">Email</label>
+            <input type="email" id="bizEmail" placeholder="hello@yourbusiness.in" data-error="bizEmailErr">
+            <div id="bizEmailErr" class="error-msg">Error: Enter a valid email address.</div>
+          </div>
+          <div class="field field-full">
+            <label for="bizAddress">Registered Address</label>
+            <textarea id="bizAddress" rows="2" placeholder="Office/Studio, Street, City, PIN"></textarea>
+          </div>
+          <div class="field">
+            <label for="bizUpi">UPI ID (for Scannable QR Code)</label>
+            <input type="text" id="bizUpi" placeholder="business@okhdfcbank">
+          </div>
+          <div class="field">
+            <label for="bizPan">PAN (Optional)</label>
+            <input type="text" id="bizPan" maxlength="10" class="mono" placeholder="AAECS1234F">
+          </div>
+          <div class="field field-full">
+            <label for="bizBank">Bank Account Details (Shown on PDF)</label>
+            <textarea id="bizBank" rows="2" placeholder="Bank Name, Account No., IFSC Code, Branch"></textarea>
+          </div>
+          <div class="field field-full">
+            <label>Document Accent Color</label>
+            <div class="swatch-row" id="accentSwatches" role="group" aria-label="Accent color"></div>
+          </div>
+          <div class="field field-full">
+            <label class="checkbox-row">
+              <input type="checkbox" id="bizHideWatermark">
+              White-label mode (hide "Generated with QuoteSetu" footer line)
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelSettings">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <dialog id="confirmDialog" class="dialog-sm" closedby="any" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="confirmTitle">Delete document?</h2>
+      </div>
+      <div class="dialog-body">
+        <p id="confirmMessage" style="margin:0; color:var(--ink-secondary);"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="submit" value="cancel" class="btn">Cancel</button>
+        <button type="submit" value="confirm" class="btn btn-danger">Delete Permanently</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
