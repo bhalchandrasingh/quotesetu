@@ -293,28 +293,36 @@
         <span id="orderPlanPrice" style="font-size:13px;color:var(--accent);font-weight:700;">₹22,000 one-time</span>
       </div>
       <p id="orderPlanCopy" style="margin:0;"></p>
-      <div id="orderQrBlock" style="display:none;align-items:center;gap:14px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:12px;">
-        <div id="orderQrMount" style="background:#fff;padding:4px;border:1px solid var(--border);border-radius:6px;flex:none;"></div>
-        <div style="font-size:12.5px;line-height:1.45;">
-          <strong style="display:block;color:var(--ink);">Scan &amp; Pay <span id="orderQrAmount">₹2,499</span> via any UPI app</strong>
-          <span class="mono" style="font-size:11.5px;color:var(--ink-muted);" id="orderQrUpi"></span>
-          <div style="font-size:11.5px;color:var(--ink-muted);margin-block-start:4px;">Send payment screenshot on WhatsApp for quick delivery.</div>
+      <div id="orderQrBlock" style="display:none;flex-wrap:wrap;align-items:center;gap:16px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:14px;">
+        <div id="orderQrMount" style="background:#fff;padding:6px;border:1px solid var(--border);border-radius:6px;flex:none;margin-inline:auto;"></div>
+        <div style="flex:1;min-inline-size:190px;font-size:12.5px;line-height:1.5;">
+          <strong style="display:block;color:var(--ink);font-size:13.5px;">Pay <span id="orderQrAmount">₹2,499</span> via any UPI app</strong>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block:4px;">
+            <span class="mono" style="font-size:12px;color:var(--ink);" id="orderQrUpi"></span>
+            <button type="button" class="btn btn-sm" id="btnCopyUpiQr" style="min-block-size:28px;padding:3px 9px;font-size:11.5px;">Copy UPI</button>
+          </div>
+          <a href="#" class="btn btn-primary btn-sm" id="orderUpiAppBtn" style="margin-block:6px;inline-size:100%;">Open UPI App (Phone)</a>
+          <div style="font-size:11.5px;color:var(--ink-muted);">On desktop, scan the QR. After paying, share screenshot on WhatsApp for instant delivery.</div>
         </div>
       </div>
-      <div id="orderUpiLine" class="mono" style="font-size:12.5px;color:var(--ink);display:none;"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-block-start:4px;">
+      <div id="orderUpiRow" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+        <div id="orderUpiLine" class="mono" style="font-size:12.5px;color:var(--ink);"></div>
+        <button type="button" class="btn btn-sm" id="btnCopyUpiSetup" style="min-block-size:28px;padding:3px 9px;font-size:11.5px;">Copy UPI</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-block-start:2px;">
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="orderPayLink" style="display:none;">Proceed to Payment →</a>
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="orderWaLink">Message on WhatsApp</a>
         <a href="#" class="btn" id="orderEmailLink" style="display:none;">Send Email</a>
       </div>
+      <div id="orderContactLine" style="font-size:12px;color:var(--ink-muted);display:none;"></div>
     </div>
     <div class="dialog-foot">
       <button type="button" class="btn btn-sm" id="btnDoneOrder">Close</button>
     </div>
   </dialog>
 
-  <script src="config.js"></script>
-  <script src="qr.js"></script>
+  <script src="config.js?v=2"></script>
+  <script src="qr.js?v=2"></script>
   <script>
     (() => {
       const cfg = window.QUOTESETU_CONFIG || {};
@@ -327,8 +335,32 @@
       const mount = document.getElementById('heroQrMount');
       if (mount && window.QuoteSetuQR) {
         const upiDemo = 'upi://pay?pa=studiokavach@okhdfcbank&pn=Studio%20Kavach&am=37170.00&cu=INR&tn=QT-2026-014';
-        mount.innerHTML = window.QuoteSetuQR.toSvgString(upiDemo, { size: 86, fg: '#0f172a', bg: '#ffffff', quiet: 3 });
+        mount.innerHTML = window.QuoteSetuQR.toSvgString(upiDemo, { size: 86, fg: '#0f172a', bg: '#ffffff', quiet: 4 });
       }
+
+      // Copy UPI helper with temporary label feedback
+      function wireCopyUpi(btn) {
+        btn.addEventListener('click', async () => {
+          const text = String(cfg.upiId || '').trim();
+          if (!text) return;
+          const orig = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = Object.assign(document.createElement('textarea'), { value: text });
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;opacity:0';
+            document.body.append(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+      }
+      wireCopyUpi(document.getElementById('btnCopyUpiQr'));
+      wireCopyUpi(document.getElementById('btnCopyUpiSetup'));
 
       // Dialog light-dismiss fallback (Safari)
       const dialog = document.getElementById('orderDialog');
@@ -360,6 +392,13 @@
         }
       };
 
+      function formatDisplayPhone(digits) {
+        if (digits.length === 12 && digits.startsWith('91')) {
+          return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+        }
+        return digits ? `+${digits}` : '';
+      }
+
       document.querySelectorAll('[data-order]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const plan = PLANS[btn.dataset.order];
@@ -378,23 +417,27 @@
 
           const qrBlock = document.getElementById('orderQrBlock');
           const qrMount = document.getElementById('orderQrMount');
+          const upiRow = document.getElementById('orderUpiRow');
           const upiLine = document.getElementById('orderUpiLine');
+          const upiAppBtn = document.getElementById('orderUpiAppBtn');
+
           if (cfg.upiId && plan.qrAmount > 0 && !plan.payUrl && window.QuoteSetuQR) {
             const upiUri = `upi://pay?pa=${encodeURIComponent(cfg.upiId).replaceAll('%40', '@')}&pn=${encodeURIComponent(cfg.brandName || 'QuoteSetu')}&am=${plan.qrAmount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('QuoteSetu Pro License')}`;
             qrMount.innerHTML = window.QuoteSetuQR.toSvgString(upiUri, {
-              size: 92, fg: '#0f172a', bg: '#ffffff', quiet: 3
+              size: 132, fg: '#0f172a', bg: '#ffffff', quiet: 4
             });
+            upiAppBtn.href = upiUri;
             document.getElementById('orderQrAmount').textContent = '₹' + plan.qrAmount.toLocaleString('en-IN');
             document.getElementById('orderQrUpi').textContent = cfg.upiId;
             qrBlock.style.display = 'flex';
-            upiLine.style.display = 'none';
+            upiRow.style.display = 'none';
           } else {
             qrBlock.style.display = 'none';
             if (cfg.upiId) {
               upiLine.textContent = `Direct UPI: ${cfg.upiId}`;
-              upiLine.style.display = 'block';
+              upiRow.style.display = 'flex';
             } else {
-              upiLine.style.display = 'none';
+              upiRow.style.display = 'none';
             }
           }
 
@@ -410,6 +453,17 @@
             emailLink.style.display = 'inline-flex';
           } else {
             emailLink.style.display = 'none';
+          }
+
+          const contactLine = document.getElementById('orderContactLine');
+          const parts = [];
+          if (phone) parts.push(`WhatsApp: ${formatDisplayPhone(phone)}`);
+          if (cfg.email) parts.push(`Email: ${cfg.email}`);
+          if (parts.length) {
+            contactLine.textContent = parts.join('  •  ');
+            contactLine.style.display = 'block';
+          } else {
+            contactLine.style.display = 'none';
           }
 
           dialog.showModal();

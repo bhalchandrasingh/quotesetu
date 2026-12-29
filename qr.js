@@ -417,7 +417,7 @@
    * Renders a crisp inline SVG QR code string (uses quiet zone of 4 modules).
    */
   function toSvgString(text, options) {
-    const opts = Object.assign({ size: 132, fg: '#111827', bg: '#ffffff', quiet: 3 }, options);
+    const opts = Object.assign({ size: 132, fg: '#111827', bg: '#ffffff', quiet: 4 }, options);
     const mat = generateMatrix(text);
     const dim = mat.length + opts.quiet * 2;
     const parts = [];

@@ -561,7 +561,7 @@
     let qrHtml = '';
     if (upiUri && window.QuoteSetuQR) {
       try {
-        const svg = window.QuoteSetuQR.toSvgString(upiUri, { size: 108, fg: '#0f172a', bg: '#ffffff', quiet: 3 });
+        const svg = window.QuoteSetuQR.toSvgString(upiUri, { size: 108, fg: '#0f172a', bg: '#ffffff', quiet: 4 });
         qrHtml = `
           <div class="qr-box">
             ${svg}
